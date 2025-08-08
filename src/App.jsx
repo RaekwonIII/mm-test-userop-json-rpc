@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { sendUserOperation } from '../example.js'
+import { sendUserOperationWithDelegation } from '../delegated-example.js'
 
 function App() {
   const [isLoading, setIsLoading] = useState(false)
@@ -51,7 +52,7 @@ function App() {
     
     try {
       console.log('Starting user operation...')
-      const operationResult = await sendUserOperation()
+      const operationResult = await sendUserOperationWithDelegation()
       setResult(operationResult)
     } catch (error) {
       console.error('Failed to send user operation:', error)
