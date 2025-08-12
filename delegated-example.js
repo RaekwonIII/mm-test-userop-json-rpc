@@ -1,6 +1,6 @@
-import { http, createWalletClient } from "viem";
+import { http, createWalletClient, zeroAddress } from "viem";
 import { sepolia as chain } from "viem/chains";
-import { bundlerClient } from "./config.js";
+import { bundlerClient, getMetaMaskAccount, publicClient } from "./config.js";
 
 import {
   Implementation,
@@ -20,7 +20,7 @@ export const authorize7702DelegationWithPK = async () => {
     chain,
     transport: http(),
   });
-  const environment = getDeleGatorEnvironment(sepolia.id);
+  const environment = getDeleGatorEnvironment(chain.id);
   const contractAddress =
     environment.implementations.EIP7702StatelessDeleGatorImpl;
 

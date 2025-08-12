@@ -18,6 +18,16 @@ export async function sendUserOperation() {
         }
       ]
     });
+    
+    const userOperationHash2 = await bundlerClient.sendUserOperation({
+      account: smartAccount,
+      calls: [
+        {
+          to: "0x1234567890123456789012345678901234567890",
+          value: parseEther("0.00001")
+        }
+      ]
+    });
 
     console.log("User operation sent with hash:", userOperationHash);
 
@@ -27,6 +37,11 @@ export async function sendUserOperation() {
     });
 
     console.log("Transaction confirmed! Hash:", receipt.transactionHash);
+    const { receipt2 } = await bundlerClient.waitForUserOperationReceipt({
+      hash: userOperationHash2
+    });
+
+    console.log("Transaction confirmed! Hash:", receipt2.transactionHash);
     return {
       success: true,
       userOperationHash,
